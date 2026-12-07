@@ -10,12 +10,6 @@
     # Enable the X11 windowing system.
     services.xserver.enable = true;
 
-    # Configure keymap in X11
-    services.xserver.xkb = {
-      layout = "dk";
-      variant = "nodeadkeys";
-    };
-
     programs.kde-pim.enable = false;
 
   };

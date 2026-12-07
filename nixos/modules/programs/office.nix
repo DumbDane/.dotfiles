@@ -19,7 +19,7 @@ in
       (self: super: {
         zotero =
           (import super.path {
-            inherit (super) system;
+            system = super.stdenv.hostPlatform.system;
             config = super.config // {
               permittedInsecurePackages = [ "firefox-esr-140-bin-unwrapped-140.17.0esr" ];
             };

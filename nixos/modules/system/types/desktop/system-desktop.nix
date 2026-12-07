@@ -11,6 +11,12 @@
       systemd-boot
       vibes
     ];
+
+    # Configure keymap in X11
+    services.xserver.xkb = {
+      layout = "dk";
+      variant = "nodeadkeys";
+    };
   };
 
   flake.modules.darwin.system-desktop = {
