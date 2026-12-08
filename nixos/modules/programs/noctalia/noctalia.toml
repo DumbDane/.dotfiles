@@ -1,14 +1,90 @@
+[bar]
+order = [ "default", "Custom" ]
+
+    [bar.Custom]
+    background_opacity = 0.89999997988343239
+    center = [ "control-center", "clock" ]
+    compositor_blur = false
+    enabled = true
+    end = [ "media", "group:g1", "tray", "clipboard", "notifications", "session" ]
+    margin_ends = "6%"
+    reserve_space = false
+    smart_auto_hide = true
+    thickness = 30
+
+        [[bar.Custom.capsule_group]]
+        accordion = false
+        accordion_direction = "end"
+        border_width = 1.0
+        enabled = true
+        fill = "surface_container_low"
+        id = "g1"
+        members = [ "input_volume", "volume" ]
+        opacity = 1.0
+        padding = 6.0
+
+    [bar.default]
+    enabled = false
+
+[[control_center.shortcuts]]
+type = "caffeine"
+
+[[control_center.shortcuts]]
+type = "nightlight"
+
+[[control_center.shortcuts]]
+type = "notification"
+
+[desktop_widgets]
+schema_version = 2
+widget_order = []
+
+    [desktop_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [desktop_widgets.widget]
+
+[idle]
+behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
+pre_action_fade_seconds = 30
+
+    [idle.behavior.lock]
+    action = "lock"
+    enabled = true
+    timeout = 600.0
+
+    [idle.behavior.lock-and-suspend]
+    action = "lock_and_suspend"
+    enabled = false
+    timeout = 900.0
+
+    [idle.behavior.screen-off]
+    action = "screen_off"
+    enabled = true
+    timeout = 660.0
+
 [location]
 address = "Copenhagen, Denmark"
 
 [lockscreen]
+blurred_desktop = true
 fingerprint = false
 grace_period_seconds = 5
+transition = [ "fade" ]
+transition_duration = 500
 
 [lockscreen_widgets]
 enabled = false
 schema_version = 2
-widget_order = [ "lockscreen-login-box@DP-1", "lockscreen-login-box@HDMI-A-2" ]
+widget_order = [
+    "lockscreen-login-box@DP-1",
+    "lockscreen-login-box@HDMI-A-2",
+    "lockscreen-login-box@winit",
+    "lockscreen-login-box@HDMI-A-1",
+    "lockscreen-login-box@DP-2"
+]
 
     [lockscreen_widgets.grid]
     cell_size = 16
@@ -27,6 +103,64 @@ widget_order = [ "lockscreen-login-box@DP-1", "lockscreen-login-box@HDMI-A-2" ]
     type = "login_box"
 
         [lockscreen_widgets.widget."lockscreen-login-box@DP-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@DP-2"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 960.0
+    cy = 898.0
+    output = "DP-2"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@DP-2".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 960.0
+    cy = 898.0
+    output = "HDMI-A-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1".settings]
         background_color = "surface_container"
         background_opacity = 0.88
         background_radius = 12.0
@@ -73,19 +207,120 @@ widget_order = [ "lockscreen-login-box@DP-1", "lockscreen-login-box@HDMI-A-2" ]
         show_unlock_hint = true
         show_weather = true
 
+    [lockscreen_widgets.widget."lockscreen-login-box@winit"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 1271.0
+    cy = 1053.6904296875
+    output = "winit"
+    placement_height = 1364.0
+    placement_width = 2542.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@winit".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
 [shell]
+avatar_path = "/home/robert/Downloads/250.png"
+corner_radius_scale = 0.10000000149011612
 font_family = "JetBrainsMono Nerd Font Mono"
+password_style = "random"
 show_close_buttons = false
+
+    [shell.greeter_sync]
+    auto_sync = true
+
+    [shell.launcher]
+    categories = false
+    compact = true
+    layout = "simple"
+
+        [shell.launcher.providers.windows]
+        global = true
+
+    [shell.panel]
+    open_near_click_control_center = true
+    transparency_mode = "soft"
+
+    [shell.screenshot]
+    annotate = true
+    confirm_region = true
+    directory = "/home/robert/Pictures/Screenshots"
+    skip_annotate_on_copy_save = true
+
+    [[shell.session.actions]]
+    action = "lock"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "1"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "logout"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "2"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "reboot"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "3"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "shutdown"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "4"
+    variant = "destructive"
+
+    [[shell.session.actions]]
+    action = "lock_and_suspend"
+    countdown_seconds = 0.0
+    enabled = false
+    shortcut = "5"
+    variant = "default"
 
 [theme]
 builtin = "Catppuccin"
 wallpaper_scheme = "m3-rainbow"
 
+    [theme.templates]
+    builtin_ids = [ "ghostty", "luciole", "niri" ]
+    enable_community_templates = false
+
 [wallpaper]
-directory = "/home/robert/Downloads"
+directory = "~/Pictures/Wallpapers"
 
     [wallpaper.default]
-    path = "/home/robert/Downloads/gaulderstower.jpg"
+    path = "/home/robert/Pictures/Wallpapers/wallhaven-1qlx1v_2560x1440.png"
 
     [wallpaper.last]
-    path = "/home/robert/Downloads/gaulderstower.jpg"
+    path = "/home/robert/Pictures/Wallpapers/wallhaven-1qlx1v_2560x1440.png"
+
+    [wallpaper.monitors.DP-1]
+    path = "/home/robert/Pictures/Wallpapers/wallhaven-1qlx1v_2560x1440.png"
+
+    [wallpaper.monitors.HDMI-A-2]
+    path = "/home/robert/Pictures/Wallpapers/wallhaven-1qlx1v_2560x1440.png"
+
+[widget.input_volume]
+show_label = false

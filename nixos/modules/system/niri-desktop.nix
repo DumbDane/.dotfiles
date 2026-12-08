@@ -42,7 +42,10 @@
 
           input.keyboard.numlock = _: { };
 
-          layout.gaps = 5;
+          layout = {
+            focus-ring.width = 2;
+            gaps = 2;
+          };
 
           screenshot-path = "~/Pictures/Screenshots/Screenshot_%Y%m%d_%H%M%S.png";
 
@@ -56,6 +59,11 @@
                 }
               ];
               open-floating = true;
+            }
+            {
+              draw-border-with-background = false;
+              geometry-corner-radius = 12;
+              clip-to-geometry = true;
             }
           ];
 
@@ -115,11 +123,18 @@
 
           binds = {
             "Mod+Shift+Plus".show-hotkey-overlay = _: { };
-            "Mod+Shift+E".quit = _: { };
-            "Print".screenshot = _: { };
+            "Mod+Shift+Alt+E".quit = _: { };
+            "Print" = _: {
+              props.hotkey-overlay-title = "Take a Screenshot";
+              content.spawn-sh = "${lib.getExe self'.packages.myNoctalia} msg screenshot-region";
+            };
             # next release sadge
             # "Mod+Escape".release.toggle-overview = _: { };
-            "Mod+Escape".toggle-overview = _: { };
+            "Mod+Space".toggle-overview = _: { };
+            "Mod+Escape" = _: {
+              props.hotkey-overlay-title = "Lock screen";
+              content.spawn-sh = "${lib.getExe self'.packages.myNoctalia} msg session lock";
+            };
             "Mod+Q" = _: {
               props.hotkey-overlay-title = "Close Window";
               props.repeat = false;
@@ -150,24 +165,24 @@
                 inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
               }";
             };
-            "Mod+S" = _: {
-              props.hotkey-overlay-title = "Spawn Steam";
-              content.spawn-sh = "steam";
-            };
-            "Mod+E" = _: {
-              props.hotkey-overlay-title = "Spawn Heroic";
-              content.spawn-sh = "heroic";
-            };
+            # "Mod+S" = _: {
+            #   props.hotkey-overlay-title = "Spawn Steam";
+            #   content.spawn-sh = "steam";
+            # };
+            # "Mod+E" = _: {
+            #   props.hotkey-overlay-title = "Spawn Heroic";
+            #   content.spawn-sh = "heroic";
+            # };
             "Mod+D" = _: {
               props.hotkey-overlay-title = "Open file manager";
               content.spawn-sh = "${lib.getExe
                 inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
               }";
             };
-            "Mod+O" = _: {
-              props.hotkey-overlay-title = "Open Obsidian";
-              content.spawn-sh = "obsidian";
-            };
+            # "Mod+O" = _: {
+            #   props.hotkey-overlay-title = "Open Obsidian";
+            #   content.spawn-sh = "obsidian";
+            # };
 
             # Rearrange
             "Mod+Shift+Up".move-window-up-or-to-workspace-up = _: { };
