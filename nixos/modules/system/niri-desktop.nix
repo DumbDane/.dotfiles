@@ -32,8 +32,6 @@
             # Mirror ROG to JetKVM
             [
               (lib.getExe pkgs.wl-mirror)
-              "--fullscreen-output"
-              "HDMI-A-2"
               "DP-1"
             ]
           ];
@@ -60,10 +58,18 @@
               ];
               open-floating = true;
             }
+            # Window styling
             {
               draw-border-with-background = false;
               geometry-corner-radius = 12;
               clip-to-geometry = true;
+            }
+            # Move wl-mirror to jetkvm always
+            {
+              matches = [ { app-id = "^at\.yrlf\.wl_mirror$"; } ];
+              open-on-output = "HDMI-A-1";
+              open-fullscreen = true;
+              open-focused = false;
             }
           ];
 
@@ -71,7 +77,6 @@
           workspaces = {
             main.open-on-output = "ASUSTek COMPUTER INC ROG XG27AQ M3LMQS370950";
             offhand.open-on-output = "ASUSTek COMPUTER INC ROG XG27AQ M3LMQS370950";
-
           };
 
           outputs = {
@@ -114,8 +119,8 @@
               scale = 1;
               position = _: {
                 props = {
-                  x = -1920;
-                  y = -1080;
+                  x = -10000;
+                  y = 0;
                 };
               };
             };
@@ -182,6 +187,10 @@
             # "Mod+O" = _: {
             #   props.hotkey-overlay-title = "Open Obsidian";
             #   content.spawn-sh = "obsidian";
+            # };
+            # "Mod+G" = _: {
+            #   props.hotkey-overlay-title = "Open Discord";
+            #   content.spawn-sh = "${lib.getExe pkgs.discord}";
             # };
 
             # Rearrange
