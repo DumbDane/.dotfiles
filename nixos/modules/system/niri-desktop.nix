@@ -6,8 +6,11 @@
       enable = true;
       package = self.packages.${pkgs.stdenv.hostPlatform.system}.myNiri;
     };
-    services.displayManager.noctalia-greeter.enable = true;
-    services.displayManager.noctalia-greeter.settings.user.default = "robert";
+    services.displayManager.noctalia-greeter = {
+      enable = true;
+      settings.user.default = "robert";
+      passwordlessSyncUsers = [ "robert" ];
+    };
     services.gvfs.enable = true;
   };
 
@@ -41,6 +44,7 @@
           input.keyboard.numlock = _: { };
 
           layout = {
+            background-color = "transparent";
             focus-ring.width = 2;
             gaps = 2;
           };
@@ -70,6 +74,14 @@
               open-on-output = "HDMI-A-1";
               open-fullscreen = true;
               open-focused = false;
+            }
+          ];
+          layer-rules = [
+            {
+              matches = [
+                { namespace = "^noctalia-wallpaper$"; }
+              ];
+              place-within-backdrop = true;
             }
           ];
 
@@ -126,207 +138,213 @@
             };
           };
 
-          binds = {
-            "Mod+Shift+Plus".show-hotkey-overlay = _: { };
-            "Mod+Shift+Alt+E".quit = _: { };
-            "Print" = _: {
-              props.hotkey-overlay-title = "Take a Screenshot";
-              content.spawn-sh = "${lib.getExe self'.packages.myNoctalia} msg screenshot-region";
-            };
-            # next release sadge
-            # "Mod+Escape".release.toggle-overview = _: { };
-            "Mod+Space".toggle-overview = _: { };
-            "Mod+Escape" = _: {
-              props.hotkey-overlay-title = "Lock screen";
-              content.spawn-sh = "${lib.getExe self'.packages.myNoctalia} msg session lock";
-            };
-            "Mod+Q" = _: {
-              props.hotkey-overlay-title = "Close Window";
-              props.repeat = false;
-              content.close-window = _: { };
-            };
-            "Alt+F4" = _: {
-              props.repeat = false;
-              content.close-window = _: { };
-            };
-            # Floating windows
-            "Mod+V".toggle-window-floating = _: { };
-            "Mod+Shift+V".switch-focus-between-floating-and-tiling = _: { };
-            # Tabbed columns
-            "Mod+W".toggle-column-tabbed-display = _: { };
+          binds =
+            let
+              window = "Mod+Ctrl";
+              column = "Mod+Shift";
+            in
+            {
+              "Mod+Shift+Plus".show-hotkey-overlay = _: { };
+              "Mod+Shift+Alt+E".quit = _: { };
+              "Print" = _: {
+                props.hotkey-overlay-title = "Take a Screenshot";
+                content.spawn-sh = "${lib.getExe self'.packages.myNoctalia} msg screenshot-region";
+              };
+              # next release sadge
+              # "Mod+Escape".release.toggle-overview = _: { };
+              "Mod+Space".toggle-overview = _: { };
+              "Mod+Escape" = _: {
+                props.hotkey-overlay-title = "Lock screen";
+                content.spawn-sh = "${lib.getExe self'.packages.myNoctalia} msg session lock";
+              };
+              "Mod+Q" = _: {
+                props.hotkey-overlay-title = "Close Window";
+                props.repeat = false;
+                content.close-window = _: { };
+              };
+              "Alt+F4" = _: {
+                props.repeat = false;
+                content.close-window = _: { };
+              };
+              # Floating windows
+              "Mod+V".toggle-window-floating = _: { };
+              "Mod+Shift+V".switch-focus-between-floating-and-tiling = _: { };
+              # Tabbed columns
+              "${window}+W".toggle-column-tabbed-display = _: { };
 
-            # spawn-sh is supposedly slower but idgaf it reads cleaner
-            "Alt+Space" = _: {
-              props.hotkey-overlay-title = "Open app launcher";
-              content.spawn-sh = "${lib.getExe self'.packages.myNoctalia} msg panel-toggle launcher";
+              # spawn-sh is supposedly slower but idgaf it reads cleaner
+              "Alt+Space" = _: {
+                props.hotkey-overlay-title = "Open app launcher";
+                content.spawn-sh = "${lib.getExe self'.packages.myNoctalia} msg panel-toggle launcher";
+              };
+              "Mod+T" = _: {
+                props.hotkey-overlay-title = "Spawn Ghostty";
+                content.spawn-sh = "${lib.getExe pkgs.ghostty}";
+              };
+              "Mod+B" = _: {
+                props.hotkey-overlay-title = "Spawn Zen";
+                content.spawn-sh = "${lib.getExe
+                  inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
+                }";
+              };
+              # "Mod+S" = _: {
+              #   props.hotkey-overlay-title = "Spawn Steam";
+              #   content.spawn-sh = "steam";
+              # };
+              # "Mod+E" = _: {
+              #   props.hotkey-overlay-title = "Spawn Heroic";
+              #   content.spawn-sh = "heroic";
+              # };
+              "Mod+D" = _: {
+                props.hotkey-overlay-title = "Open file manager";
+                content.spawn-sh = "${lib.getExe
+                  inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
+                }";
+              };
+              # "Mod+O" = _: {
+              #   props.hotkey-overlay-title = "Open Obsidian";
+              #   content.spawn-sh = "obsidian";
+              # };
+              # "Mod+G" = _: {
+              #   props.hotkey-overlay-title = "Open Discord";
+              #   content.spawn-sh = "${lib.getExe pkgs.discord}";
+              # };
+
+              # Rearrange
+              "${window}+Up".move-window-up-or-to-workspace-up = _: { };
+              "${window}+K".move-window-up-or-to-workspace-up = _: { };
+              "${column}+Up".move-column-to-workspace-up = _: { };
+              "${column}+K".move-column-to-workspace-up = _: { };
+              "${window}+Down".move-window-down-or-to-workspace-down = _: { };
+              "${window}+J".move-window-down-or-to-workspace-down = _: { };
+              "${column}+Down".move-column-to-workspace-down = _: { };
+              "${column}+J".move-column-to-workspace-down = _: { };
+              "${column}+Left".move-column-left = _: { };
+              "${column}+H".move-column-left = _: { };
+              "${column}+Home".move-column-to-first = _: { };
+              "${column}+Right".move-column-right = _: { };
+              "${column}+L".move-column-right = _: { };
+              "${column}+End".move-column-to-last = _: { };
+              "${column}+1".move-column-to-workspace = "main";
+              "${column}+2".move-column-to-workspace = "offhand";
+              "${column}+3".move-column-to-workspace = 3;
+              "${window}+Left".consume-or-expel-window-left = _: { };
+              "${window}+H".consume-or-expel-window-left = _: { };
+              "${window}+Right".consume-or-expel-window-right = _: { };
+              "${window}+L".consume-or-expel-window-right = _: { };
+
+              # Move windows between monitors
+              "Mod+Alt+Left".move-window-to-monitor-left = _: { };
+              "Mod+Alt+Down".move-window-to-monitor-down = _: { };
+              "Mod+Alt+Up".move-window-to-monitor-up = _: { };
+              "Mod+Alt+Right".move-window-to-monitor-right = _: { };
+
+              # Resizing
+              "Mod+F".maximize-column = _: { };
+              "Mod+Shift+F".fullscreen-window = _: { };
+              "Mod+Ctrl+F".expand-column-to-available-width = _: { };
+              "Mod+M".maximize-window-to-edges = _: { };
+              ## Cycle preset column widths
+              "Mod+R".switch-preset-column-width = _: { };
+              "Mod+Shift+R".switch-preset-column-width-back = _: { };
+
+              # Navigation
+              "Mod+Page_Up".focus-workspace-up = _: { };
+              "Mod+Page_Down".focus-workspace-down = _: { };
+              "Mod+H".focus-column-left = _: { };
+              "Mod+Left".focus-column-left = _: { };
+              "Mod+J".focus-window-or-workspace-down = _: { };
+              "Mod+Down".focus-window-or-workspace-down = _: { };
+              "Mod+K".focus-window-or-workspace-up = _: { };
+              "Mod+Up".focus-window-or-workspace-up = _: { };
+              "Mod+L".focus-column-right = _: { };
+              "Mod+Right".focus-column-right = _: { };
+              "Mod+Home".focus-column-first = _: { };
+              "Mod+End".focus-column-last = _: { };
+              "Mod+1".focus-workspace = "main";
+              "Mod+2".focus-workspace = "offhand";
+              "Mod+3".focus-workspace = 3;
+              "Mod+Tab".focus-workspace-previous = _: { };
+              "Mod+C".center-column = _: { };
+              "${column}+C".center-visible-columns = _: { };
+
+              # Navigate between monitors
+              "Mod+Alt+H".focus-monitor-left = _: { };
+              "Mod+Alt+J".focus-monitor-down = _: { };
+              "Mod+Alt+K".focus-monitor-up = _: { };
+              "Mod+Alt+L".focus-monitor-right = _: { };
+
+              # Dynamic screencast target
+              "Super+Alt+M".set-dynamic-cast-monitor = _: { };
+              "Super+Alt+W".set-dynamic-cast-window = _: { };
+              "Super+Alt+C".clear-dynamic-cast-target = _: { };
+
+              # Mouse controls
+              # Rearrange
+              "${window}+WheelScrollDown".move-window-down = _: { };
+              "${window}+WheelScrollUp".move-window-up = _: { };
+              "${column}+Ctrl+WheelScrollDown".move-column-right = _: { };
+              "${column}+Ctrl+WheelScrollUp".move-column-left = _: { };
+
+              # Navigation
+              "Mod+WheelScrollDown" = _: {
+                props.cooldown-ms = 150;
+                content.focus-workspace-down = _: { };
+              };
+              "Mod+WheelScrollUp" = _: {
+                props.cooldown-ms = 150;
+                content.focus-workspace-up = _: { };
+              };
+              # Scroll between columns
+              "${column}+WheelScrollDown".focus-column-right = _: { };
+              "${column}+WheelScrollUp".focus-column-left = _: { };
+
+              # Audio Controls
+              XF86AudioRaiseVolume = _: {
+                props.allow-when-locked = true;
+                content.spawn-sh = "${lib.getExe self'.packages.myNoctalia} msg volume-up";
+              };
+
+              XF86AudioLowerVolume = _: {
+                props.allow-when-locked = true;
+                content.spawn-sh = "${lib.getExe self'.packages.myNoctalia} msg volume-down";
+              };
+
+              XF86AudioMute = _: {
+                props.allow-when-locked = true;
+                content.spawn-sh = "${lib.getExe self'.packages.myNoctalia} msg volume-mute";
+              };
+
+              XF86AudioMicMute = _: {
+                props.allow-when-locked = true;
+                content.spawn-sh = "${lib.getExe self'.packages.myNoctalia} msg mic-mute";
+              };
+
+              XF86AudioPlay = _: {
+                props.allow-when-locked = true;
+                content.spawn-sh = "${lib.getExe self'.packages.myNoctalia} msg media toggle";
+              };
+
+              XF86AudioNext = _: {
+                props.allow-when-locked = true;
+                content.spawn-sh = "${lib.getExe self'.packages.myNoctalia} msg media next";
+              };
+
+              XF86AudioPrev = _: {
+                props.allow-when-locked = true;
+                content.spawn-sh = "${lib.getExe self'.packages.myNoctalia} msg media previous";
+              };
+
+              # Keyboard shortcut inhibition escape hatch
+              "Mod+Ctrl+Escape" = _: {
+                props.allow-inhibiting = false;
+                content.toggle-keyboard-shortcuts-inhibit = _: { };
+              };
+
+              # Useful for screencasting fullscreen presentations without occupying the entire monitor.
+              # Make the window think it's fullscreen
+              "Mod+Alt+F".toggle-windowed-fullscreen = _: { };
             };
-            "Mod+T" = _: {
-              props.hotkey-overlay-title = "Spawn Ghostty";
-              content.spawn-sh = "${lib.getExe pkgs.ghostty}";
-            };
-            "Mod+B" = _: {
-              props.hotkey-overlay-title = "Spawn Zen";
-              content.spawn-sh = "${lib.getExe
-                inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
-              }";
-            };
-            # "Mod+S" = _: {
-            #   props.hotkey-overlay-title = "Spawn Steam";
-            #   content.spawn-sh = "steam";
-            # };
-            # "Mod+E" = _: {
-            #   props.hotkey-overlay-title = "Spawn Heroic";
-            #   content.spawn-sh = "heroic";
-            # };
-            "Mod+D" = _: {
-              props.hotkey-overlay-title = "Open file manager";
-              content.spawn-sh = "${lib.getExe
-                inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
-              }";
-            };
-            # "Mod+O" = _: {
-            #   props.hotkey-overlay-title = "Open Obsidian";
-            #   content.spawn-sh = "obsidian";
-            # };
-            # "Mod+G" = _: {
-            #   props.hotkey-overlay-title = "Open Discord";
-            #   content.spawn-sh = "${lib.getExe pkgs.discord}";
-            # };
-
-            # Rearrange
-            "Mod+Shift+Up".move-window-up-or-to-workspace-up = _: { };
-            "Mod+Shift+K".move-window-up-or-to-workspace-up = _: { };
-            "Mod+Ctrl+Up".move-column-to-workspace-up = _: { };
-            "Mod+Ctrl+K".move-column-to-workspace-up = _: { };
-            "Mod+Shift+Down".move-window-down-or-to-workspace-down = _: { };
-            "Mod+Shift+J".move-window-down-or-to-workspace-down = _: { };
-            "Mod+Ctrl+Down".move-column-to-workspace-down = _: { };
-            "Mod+Ctrl+J".move-column-to-workspace-down = _: { };
-            "Mod+Ctrl+Left".move-column-left = _: { };
-            "Mod+Ctrl+H".move-column-left = _: { };
-            "Mod+Ctrl+Home".move-column-to-first = _: { };
-            "Mod+Ctrl+Right".move-column-right = _: { };
-            "Mod+Ctrl+L".move-column-right = _: { };
-            "Mod+Ctrl+End".move-column-to-last = _: { };
-            "Mod+Ctrl+1".move-column-to-workspace = "main";
-            "Mod+Ctrl+2".move-column-to-workspace = "offhand";
-            "Mod+Ctrl+3".move-column-to-workspace = 3;
-            "Mod+Shift+Left".consume-or-expel-window-left = _: { };
-            "Mod+Shift+H".consume-or-expel-window-left = _: { };
-            "Mod+Shift+Right".consume-or-expel-window-right = _: { };
-            "Mod+Shift+L".consume-or-expel-window-right = _: { };
-
-            # Move windows between monitors
-            "Mod+Alt+Left".move-window-to-monitor-left = _: { };
-            "Mod+Alt+Down".move-window-to-monitor-down = _: { };
-            "Mod+Alt+Up".move-window-to-monitor-up = _: { };
-            "Mod+Alt+Right".move-window-to-monitor-right = _: { };
-
-            # Resizing
-            "Mod+F".maximize-column = _: { };
-            "Mod+Shift+F".fullscreen-window = _: { };
-            "Mod+Ctrl+F".expand-column-to-available-width = _: { };
-            "Mod+M".maximize-window-to-edges = _: { };
-            ## Cycle preset column widths
-            "Mod+R".switch-preset-column-width = _: { };
-            "Mod+Shift+R".switch-preset-column-width-back = _: { };
-
-            # Navigation
-            "Mod+Page_Up".focus-workspace-up = _: { };
-            "Mod+Page_Down".focus-workspace-down = _: { };
-            "Mod+H".focus-column-left = _: { };
-            "Mod+Left".focus-column-left = _: { };
-            "Mod+J".focus-window-or-workspace-down = _: { };
-            "Mod+Down".focus-window-or-workspace-down = _: { };
-            "Mod+K".focus-window-or-workspace-up = _: { };
-            "Mod+Up".focus-window-or-workspace-up = _: { };
-            "Mod+L".focus-column-right = _: { };
-            "Mod+Right".focus-column-right = _: { };
-            "Mod+Home".focus-column-first = _: { };
-            "Mod+End".focus-column-last = _: { };
-            "Mod+1".focus-workspace = "main";
-            "Mod+2".focus-workspace = "offhand";
-            "Mod+3".focus-workspace = 3;
-            "Mod+Tab".focus-workspace-previous = _: { };
-            "Mod+C".center-column = _: { };
-            "Mod+Ctrl+C".center-visible-columns = _: { };
-
-            # Navigate between monitors
-            "Mod+Alt+H".focus-monitor-left = _: { };
-            "Mod+Alt+J".focus-monitor-down = _: { };
-            "Mod+Alt+K".focus-monitor-up = _: { };
-            "Mod+Alt+L".focus-monitor-right = _: { };
-
-            # Dynamic screencast target
-            "Super+Alt+M".set-dynamic-cast-monitor = _: { };
-            "Super+Alt+W".set-dynamic-cast-window = _: { };
-            "Super+Alt+C".clear-dynamic-cast-target = _: { };
-
-            # Mouse controls
-            # Rearrange
-            "Mod+Ctrl+WheelScrollDown".move-window-down = _: { };
-            "Mod+Ctrl+WheelScrollUp".move-window-up = _: { };
-            "Mod+Ctrl+Shift+WheelScrollDown".move-column-right = _: { };
-            "Mod+Ctrl+Shift+WheelScrollUp".move-column-left = _: { };
-
-            # Navigation
-            "Mod+WheelScrollDown" = _: {
-              props.cooldown-ms = 150;
-              content.focus-workspace-down = _: { };
-            };
-            "Mod+WheelScrollUp" = _: {
-              props.cooldown-ms = 150;
-              content.focus-workspace-up = _: { };
-            };
-            # Scroll between columns
-            "Mod+Shift+WheelScrollDown".focus-column-right = _: { };
-            "Mod+Shift+WheelScrollUp".focus-column-left = _: { };
-
-            # Audio Controls
-            XF86AudioRaiseVolume = _: {
-              props.allow-when-locked = true;
-              content.spawn-sh = "${lib.getExe self'.packages.myNoctalia} msg volume-up";
-            };
-
-            XF86AudioLowerVolume = _: {
-              props.allow-when-locked = true;
-              content.spawn-sh = "${lib.getExe self'.packages.myNoctalia} msg volume-down";
-            };
-
-            XF86AudioMute = _: {
-              props.allow-when-locked = true;
-              content.spawn-sh = "${lib.getExe self'.packages.myNoctalia} msg volume-mute";
-            };
-
-            XF86AudioMicMute = _: {
-              props.allow-when-locked = true;
-              content.spawn-sh = "${lib.getExe self'.packages.myNoctalia} msg mic-mute";
-            };
-
-            XF86AudioPlay = _: {
-              props.allow-when-locked = true;
-              content.spawn-sh = "${lib.getExe self'.packages.myNoctalia} msg media toggle";
-            };
-
-            XF86AudioNext = _: {
-              props.allow-when-locked = true;
-              content.spawn-sh = "${lib.getExe self'.packages.myNoctalia} msg media next";
-            };
-
-            XF86AudioPrev = _: {
-              props.allow-when-locked = true;
-              content.spawn-sh = "${lib.getExe self'.packages.myNoctalia} msg media previous";
-            };
-
-            # Keyboard shortcut inhibition escape hatch
-            "Mod+Ctrl+Escape" = _: {
-              props.allow-inhibiting = false;
-              content.toggle-keyboard-shortcuts-inhibit = _: { };
-            };
-
-            # Useful for screencasting fullscreen presentations without occupying the entire monitor.
-            "Mod+Alt+F".toggle-windowed-fullscreen = _: { };
-          };
         };
         extraSettings = [
           {

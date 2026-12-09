@@ -241,7 +241,6 @@ avatar_path = "/home/robert/Downloads/250.png"
 corner_radius_scale = 0.10000000149011612
 font_family = "JetBrainsMono Nerd Font Mono"
 password_style = "random"
-show_close_buttons = false
 
     [shell.greeter_sync]
     auto_sync = true
@@ -300,7 +299,6 @@ show_close_buttons = false
     variant = "default"
 
 [theme]
-builtin = "Catppuccin"
 wallpaper_scheme = "m3-rainbow"
 
     [theme.templates]
@@ -309,18 +307,24 @@ wallpaper_scheme = "m3-rainbow"
 
 [wallpaper]
 directory = "~/Pictures/Wallpapers"
+transition = [ "disc", "vortex" ]
+transition_duration = 1000
+
+    [wallpaper.automation]
+    enabled = true
+    pause_on_fullscreen = true
 
     [wallpaper.default]
-    path = "/home/robert/Pictures/Wallpapers/wallhaven-1qlx1v_2560x1440.png"
+    path = "/home/robert/Pictures/Wallpapers/wallhaven-qr5gjq_2560x1440.png"
 
     [wallpaper.last]
-    path = "/home/robert/Pictures/Wallpapers/wallhaven-1qlx1v_2560x1440.png"
+    path = "/home/robert/Pictures/Wallpapers/wallhaven-qr5gjq_2560x1440.png"
 
     [wallpaper.monitors.DP-1]
-    path = "/home/robert/Pictures/Wallpapers/wallhaven-1qlx1v_2560x1440.png"
+    path = "/home/robert/Pictures/Wallpapers/wallhaven-qr5gjq_2560x1440.png"
 
     [wallpaper.monitors.HDMI-A-2]
-    path = "/home/robert/Pictures/Wallpapers/wallhaven-1qlx1v_2560x1440.png"
+    path = "/home/robert/Pictures/Wallpapers/wallhaven-qr5gjq_2560x1440.png"
 
 [widget.input_volume]
 show_label = false
