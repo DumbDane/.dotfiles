@@ -8,8 +8,8 @@ order = [ "default", "Custom" ]
     enabled = true
     end = [ "media", "group:g1", "tray", "clipboard", "notifications", "session" ]
     margin_ends = "6%"
-    reserve_space = false
-    smart_auto_hide = true
+    reserve_space = true
+    smart_auto_hide = false
     thickness = 30
 
         [[bar.Custom.capsule_group]]
@@ -25,6 +25,28 @@ order = [ "default", "Custom" ]
 
     [bar.default]
     enabled = false
+
+[calendar]
+enabled = true
+
+    [calendar.account.google]
+    calendars = [ "laurids.holme.pedersen@gmail.com" ]
+    color = "secondary"
+    name = "My GCalendar"
+    type = "google"
+
+    [calendar.account.other]
+    color = "#0F735A"
+    name = "Other"
+    type = "ics"
+
+    [calendar.account.personal]
+    color = "#7444AE"
+    name = "Personal"
+    type = "ics"
+
+[control_center.calendar]
+show_week_numbers = true
 
 [[control_center.shortcuts]]
 type = "caffeine"
@@ -72,18 +94,20 @@ address = "Copenhagen, Denmark"
 blurred_desktop = true
 fingerprint = false
 grace_period_seconds = 5
+monitors = [ "DP-1" ]
 transition = [ "fade" ]
 transition_duration = 500
 
 [lockscreen_widgets]
-enabled = false
+enabled = true
 schema_version = 2
 widget_order = [
     "lockscreen-login-box@DP-1",
     "lockscreen-login-box@HDMI-A-2",
     "lockscreen-login-box@winit",
     "lockscreen-login-box@HDMI-A-1",
-    "lockscreen-login-box@DP-2"
+    "lockscreen-login-box@DP-2",
+    "lockscreen-widget-0000000000000001"
 ]
 
     [lockscreen_widgets.grid]
@@ -236,6 +260,33 @@ widget_order = [
         show_unlock_hint = true
         show_weather = true
 
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000001]
+    box_height = 0.0
+    box_width = 0.0
+    cx = 1280.0
+    cy = 720.0
+    output = "DP-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "clock"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000001.settings]
+        background = true
+        background_color = "surface"
+        background_opacity = 0.80000000000000004
+        background_padding = 10
+        background_radius = 12
+        center_text = true
+        circle = true
+        clock_style = "digital"
+        color = "on_surface"
+        font_family = ""
+        format = "{:%H:%M}"
+        shadow = true
+        show_seconds = true
+        timezone = ""
+
 [shell]
 avatar_path = "/home/robert/Downloads/250.png"
 corner_radius_scale = 0.10000000149011612
@@ -299,6 +350,7 @@ password_style = "random"
     variant = "default"
 
 [theme]
+builtin = "Catppuccin"
 wallpaper_scheme = "m3-rainbow"
 
     [theme.templates]
@@ -315,16 +367,16 @@ transition_duration = 1000
     pause_on_fullscreen = true
 
     [wallpaper.default]
-    path = "/home/robert/Pictures/Wallpapers/wallhaven-qr5gjq_2560x1440.png"
+    path = "/home/robert/Pictures/Wallpapers/wallhaven-8gpd82_2560x1440.png"
 
     [wallpaper.last]
-    path = "/home/robert/Pictures/Wallpapers/wallhaven-qr5gjq_2560x1440.png"
+    path = "/home/robert/Pictures/Wallpapers/wallhaven-8gpd82_2560x1440.png"
 
     [wallpaper.monitors.DP-1]
-    path = "/home/robert/Pictures/Wallpapers/wallhaven-qr5gjq_2560x1440.png"
+    path = "/home/robert/Pictures/Wallpapers/wallhaven-8gpd82_2560x1440.png"
 
     [wallpaper.monitors.HDMI-A-2]
-    path = "/home/robert/Pictures/Wallpapers/wallhaven-qr5gjq_2560x1440.png"
+    path = "/home/robert/Pictures/Wallpapers/wallhaven-8gpd82_2560x1440.png"
 
 [widget.input_volume]
 show_label = false

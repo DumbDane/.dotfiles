@@ -1,15 +1,13 @@
 { self, inputs, ... }: {
   flake.modules.nixos.niri-desktop = { pkgs, ... }: {
-    imports = with inputs.self.modules.nixos; [ system-desktop ];
+    imports = with inputs.self.modules.nixos; [
+      system-desktop
+      noctalia
+    ];
 
     programs.niri = {
       enable = true;
       package = self.packages.${pkgs.stdenv.hostPlatform.system}.myNiri;
-    };
-    services.displayManager.noctalia-greeter = {
-      enable = true;
-      settings.user.default = "robert";
-      passwordlessSyncUsers = [ "robert" ];
     };
     services.gvfs.enable = true;
   };
