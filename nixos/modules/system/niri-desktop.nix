@@ -10,6 +10,7 @@
       package = self.packages.${pkgs.stdenv.hostPlatform.system}.myNiri;
     };
     services.gvfs.enable = true;
+    environment.systemPackages = [ pkgs.bibata-cursors ];
   };
 
   perSystem =
@@ -35,11 +36,20 @@
               (lib.getExe pkgs.wl-mirror)
               "DP-1"
             ]
+            [
+              "${pkgs.xrdb}/bin/xrdb"
+              "-merge"
+              ".Xresources"
+            ]
           ];
 
           xwayland-satellite.path = lib.getExe pkgs.xwayland-satellite;
 
           input.keyboard.numlock = _: { };
+          cursor = {
+            xcursor-theme = "Bibata-Modern-Ice";
+            xcursor-size = 24;
+          };
 
           layout = {
             background-color = "transparent";
@@ -68,7 +78,7 @@
             }
             # Move wl-mirror to jetkvm always
             {
-              matches = [ { app-id = "^at\.yrlf\.wl_mirror$"; } ];
+              matches = [ { app-id = "^at\\.yrlf\\.wl_mirror$"; } ];
               open-on-output = "HDMI-A-1";
               open-fullscreen = true;
               open-focused = false;
