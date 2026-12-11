@@ -7,7 +7,9 @@
     { pkgs, ... }:
     {
       imports = with inputs.self.modules.nixos; [
+        noctalia-greeter
         plasma-desktop
+        niri-desktop
         robert
         isaac
       ];

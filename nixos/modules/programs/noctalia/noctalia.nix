@@ -1,6 +1,6 @@
 { self, inputs, ... }: {
-  flake.modules.nixos.noctalia =
-    { pkgs, config, ... }:
+  flake.modules.nixos.noctalia-shell =
+    { config, ... }:
     {
       imports = with self.modules.nixos; [ secrets ];
       sops.secrets.proton-personal-calendar-url = { };
@@ -17,21 +17,6 @@
             [calendar.account.other]
             server_url = "${config.sops.placeholder.proton-other-calendar-url}"
         '';
-      };
-
-      services.displayManager.noctalia-greeter = {
-        enable = true;
-        passwordlessSyncUsers = [ "robert" ];
-        settings = {
-          user.default = "robert";
-          clock.enabled = true;
-          output.name = "ASUSTek COMPUTER INC ROG XG27AQ M3LMQS370950";
-          cursor.size = 24;
-        };
-        cursorTheme = {
-          package = pkgs.bibata-cursors;
-          name = "Bibata-Modern-Ice";
-        };
       };
     };
 

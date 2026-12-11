@@ -2,7 +2,7 @@
   flake.modules.nixos.niri-desktop = { pkgs, ... }: {
     imports = with inputs.self.modules.nixos; [
       system-desktop
-      noctalia
+      noctalia-shell
     ];
 
     programs.niri = {
@@ -46,6 +46,7 @@
           xwayland-satellite.path = lib.getExe pkgs.xwayland-satellite;
 
           input.keyboard.numlock = _: { };
+          prefer-no-csd = true;
           cursor = {
             xcursor-theme = "Bibata-Modern-Ice";
             xcursor-size = 24;
@@ -176,7 +177,7 @@
               };
               # Floating windows
               "Mod+V".toggle-window-floating = _: { };
-              "Mod+Shift+V".switch-focus-between-floating-and-tiling = _: { };
+              "${window}+V".switch-focus-between-floating-and-tiling = _: { };
               # Tabbed columns
               "${window}+W".toggle-column-tabbed-display = _: { };
 
