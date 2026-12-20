@@ -31,16 +31,12 @@
           spawn-at-startup = [
             (lib.getExe self'.packages.myNoctalia)
 
-            # Mirror ROG to JetKVM
-            [
-              (lib.getExe pkgs.wl-mirror)
-              "DP-1"
-            ]
             [
               "${pkgs.xrdb}/bin/xrdb"
               "-merge"
               ".Xresources"
             ]
+
           ];
 
           xwayland-satellite.path = lib.getExe pkgs.xwayland-satellite;
@@ -76,13 +72,6 @@
               draw-border-with-background = false;
               geometry-corner-radius = 12;
               clip-to-geometry = true;
-            }
-            # Move wl-mirror to jetkvm always
-            {
-              matches = [ { app-id = "^at\\.yrlf\\.wl_mirror$"; } ];
-              open-on-output = "HDMI-A-1";
-              open-fullscreen = true;
-              open-focused = false;
             }
           ];
           layer-rules = [
@@ -204,7 +193,7 @@
               #   props.hotkey-overlay-title = "Spawn Heroic";
               #   content.spawn-sh = "heroic";
               # };
-              "Mod+D" = _: {
+              "Mod+E" = _: {
                 props.hotkey-overlay-title = "Open file manager";
                 content.spawn-sh = "${lib.getExe
                   inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
@@ -250,8 +239,8 @@
 
               # Resizing
               "Mod+F".maximize-column = _: { };
-              "Mod+Shift+F".fullscreen-window = _: { };
-              "Mod+Ctrl+F".expand-column-to-available-width = _: { };
+              "${window}+F".fullscreen-window = _: { };
+              "${column}+F".expand-column-to-available-width = _: { };
               "Mod+M".maximize-window-to-edges = _: { };
               ## Cycle preset column widths
               "Mod+R".switch-preset-column-width = _: { };

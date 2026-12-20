@@ -4,9 +4,9 @@
   outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);
 
   inputs = {
-    nixpkgs.url = "nixpkgs/nixos-26.05"; # github:NixOS/nixpkgs/nixos-26.05
+    nixpkgs.url = "nixpkgs/nixos-26.11"; # github:NixOS/nixpkgs/nixos-26.11
     nixpkgs-unstable.url = "nixpkgs/nixos-unstable"; # github:NixOS/nixpkgs/nixos-unstable
-    # nixpkgs-darwin.url = "nixpkgs/nixpkgs-26.05-darwin"; # github:NixOS/nixpkgs/nixpgs-26.05-darwin
+    # nixpkgs-darwin.url = "nixpkgs/nixpkgs-26.11-darwin"; # github:NixOS/nixpkgs/nixpgs-26.11-darwin
     nixpkgs-darwin.url = "nixpkgs/nixpkgs-unstable";
 
     zen-browser = {

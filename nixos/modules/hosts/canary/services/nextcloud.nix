@@ -11,11 +11,6 @@
       fqdn = "${serviceName}.${config.vpn.domain}";
     in
     {
-      imports = with self.modules.nixos; [
-        secrets
-      ];
-      sops.secrets.nextcloud-admin-pwd = { };
-
       networking.firewall = {
         enable = true;
         allowedTCPPorts = [
@@ -51,8 +46,6 @@
         configureRedis = true;
         config = {
           dbtype = "pgsql";
-          adminpassFile = config.sops.secrets."nextcloud-admin-pwd".path;
-          adminuser = "admin";
         };
         settings =
           let
