@@ -34,6 +34,7 @@
         enable = true;
         bindAddress = "127.0.0.1";
         secretKeyFile = config.sops.secrets.nix-cache-private-pem.path;
+        package = pkgs.nix-serve-ng;
       };
 
       systemd.services.nixos-upgrade.unitConfig.OnSuccess = [ "x86-prefetch.service" ];
